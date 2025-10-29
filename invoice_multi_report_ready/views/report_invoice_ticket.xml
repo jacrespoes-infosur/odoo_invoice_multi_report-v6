@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <template id="report_invoice_ticket">
+    <t t-call="web.html_container">
+      <div style="width:78mm; font-family: DejaVu Sans, Arial, sans-serif; font-size:10px; padding:6px;">
+        <div style="text-align:center; font-weight:700;">Mi Empresa S.L.</div>
+        <div style="text-align:center;" class="small">C/ Ejemplo, 1 - CIF: X12345678</div>
+        <div style="margin-top:6px;">Factura: <t t-esc="docs[0].name"/></div>
+        <div>Fecha: <t t-esc="docs[0].invoice_date or docs[0].date"/></div>
+        <hr/>
+        <table style="width:100%; border-collapse:collapse; font-size:10px;">
+          <t t-foreach="docs[0].invoice_line_ids" t-as="l">
+            <tr>
+              <td><t t-esc="l.product_id.name or l.name"/></td>
+              <td style="text-align:right;"><t t-esc="l.quantity"/> x <t t-esc="l.price_unit"/></td>
+            </tr>
+            <tr><td colspan="2" style="text-align:right; font-size:9px;"><t t-esc="l.price_total"/></td></tr>
+          </t>
+        </table>
+        <hr/>
+        <table style="width:100%; font-size:10px;">
+          <tr><td>Subtotal</td><td style="text-align:right;"><t t-esc="docs[0].amount_untaxed"/></td></tr>
+          <tr><td>Impuestos</td><td style="text-align:right;"><t t-esc="docs[0].amount_tax"/></td></tr>
+          <tr style="font-weight:700;"><td>Total</td><td style="text-align:right;"><t t-esc="docs[0].amount_total"/></td></tr>
+        </table>
+        <div style="text-align:center; margin-top:6px;">Gracias por su compra</div>
+      </div>
+    </t>
+  </template>
+
+  <report
+    id="report_invoice_ticket"
+    string="Factura Ticket"
+    model="account.move"
+    report_type="qweb-pdf"
+    name="invoice_multi_report.report_invoice_ticket"
+    file="invoice_multi_report.report_invoice_ticket"
+    attachment_use="False"
+  />
+</odoo>
